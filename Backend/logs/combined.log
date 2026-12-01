@@ -25,3 +25,4 @@
 [2026-04-22 22:03:17] INFO: Mongoose → transactions.createIndex
 [2026-04-22 22:03:17] INFO: Mongoose → reports.createIndex
 [2026-04-22 22:03:17] INFO: Mongoose → games.createIndex
+[2026-12-01 10:07:49] WARN: MongoDB disconnected

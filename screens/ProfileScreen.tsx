@@ -116,16 +116,6 @@ export default function ProfileScreen() {
         {/* STATS */}
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Text style={styles.statValue}>{profile.wins}</Text>
-            <Text style={styles.statLabel}>Wins</Text>
-          </View>
-
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>{profile.losses}</Text>
-            <Text style={styles.statLabel}>Losses</Text>
-          </View>
-
-          <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: colors.success }]}>
               {profile.winRate}%
             </Text>

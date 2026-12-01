@@ -3,58 +3,63 @@ import { useColorScheme } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
 export const LightColors = {
-  // Backgrounds - Vibrant tropical blue
-  background: '#E3F2FD',        // Bright sky blue background
+  // Backgrounds - soft lavender-tinted whites
+  background: '#F6F2FF',        // Pale lavender background
   surface: '#FFFFFF',           // Clean white cards
-  surfaceLight: '#F7FBFF',      // Slightly blue-tinted white
-  
-  // Primary colors - Sunset gold (beautiful contrast with blue)
-  gold: '#FFB800',              // Bright, warm gold
-  goldLight: '#FFF3DF',         // Warm gold tint
-  
+  surfaceLight: '#EDE7FB',      // Light violet tint
+
+  // Primary colors - logo violet (key names kept so existing styles keep working)
+  gold: '#7C3AED',              // Vivid violet
+  goldLight: '#7C3AED22',       // Violet tint
+  goldDark: '#5B21B6',          // Deep violet
+
   // Status colors
   success: '#2EBD6E',           // Fresh mint green
   successLight: '#EAF9F0',      // Soft mint tint
   error: '#FF5E5E',             // Coral red
   errorLight: '#FFEEEE',        // Soft coral tint
-  
+
   // Text colors - Readable contrast
-  textPrimary: '#1E3A5F',       // Deep royal blue
-  textSecondary: '#5A7B9F',     // Medium blue-gray
-  textTertiary: '#8BA3BC',      // Light blue-gray
-  textGold: '#E6A800',          // Rich gold for text
-  
+  textPrimary: '#1A1030',       // Deep violet-black
+  textSecondary: '#5F5478',     // Muted violet-gray
+  textTertiary: '#8B82A3',      // Light violet-gray
+  textGold: '#6D28D9',          // Rich violet for text
+
   // Border colors
-  border: '#C5D9EE',            // Soft blue border
-  borderGold: '#FFB800',        // Gold border
-  
+  border: '#DDD3F2',            // Soft violet border
+  borderGold: '#7C3AED',        // Violet border
+
   // Tab bar
   tabBar: '#FFFFFF',
-  
+
   // Additional accents
-  accentBlue: '#2196F3',        // Material blue
-  accentBlueLight: '#E3F2FD',   // Light blue
-  shadow: '#1E3A5F',
+  accentBlue: '#6366F1',        // Indigo
+  accentBlueLight: '#EEF0FF',   // Light indigo
+  shadow: '#2B1458',
 } as const;
 
-// Dark theme colors (your current colors)
+// Dark theme colors
 export const DarkColors = {
-  background: '#000000',
-  surface: '#1a1a1a',
-  surfaceLight: '#2a2a2a',
-  gold: '#FFD700',
-  goldLight: '#FFD70033',
+  background: '#0B0614',        // Logo's near-black with a purple tint
+  surface: '#150C26',           // Deep violet card
+  surfaceLight: '#21123B',      // Lighter violet card
+  gold: '#8B5CF6',              // Logo glow violet
+  goldLight: '#8B5CF633',
+  goldDark: '#6D28D9',
   success: '#00C853',
   successLight: '#00C85320',
   error: '#FF3B30',
   errorLight: '#FF3B3020',
   textPrimary: '#FFFFFF',
-  textSecondary: '#888888',
-  textTertiary: '#666666',
-  textGold: '#FFD700',
-  border: '#333333',
-  borderGold: '#FFD700',
-  tabBar: '#0a0a0a',
+  textSecondary: '#9A8FB8',
+  textTertiary: '#6E6488',
+  textGold: '#C4B5FD',          // Pale lavender (letter highlights)
+  border: '#2E1F4D',
+  borderGold: '#8B5CF6',
+  tabBar: '#080410',
+  accentBlue: '#818CF8',
+  accentBlueLight: '#818CF822',
+  shadow: '#000000',
 };
 
 type ThemeType = 'light' | 'dark';
