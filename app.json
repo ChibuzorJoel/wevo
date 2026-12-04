@@ -51,8 +51,7 @@
         {
           "faceIDPermission": "Use Face ID to unlock Wevo."
         }
-      ],
-      "expo-font"
+      ]
     ],
     "scheme": "wevo"
   }

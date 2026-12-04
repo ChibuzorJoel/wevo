@@ -16,7 +16,7 @@ export function EmptyState({ icon = 'sparkles', title, message, action, onAction
       </LinearGradient>
       <Text style={[font.h3, { color: colors.text, textAlign: 'center' }]}>{title}</Text>
       {!!message && <Text style={[font.body, { color: colors.textSecondary, textAlign: 'center', marginTop: 6, maxWidth: 300 }]}>{message}</Text>}
-      {!!action && <View style={{ marginTop: 18, minWidth: 180 }}><Button title={action} onPress={onAction} size="md" full={false} /></View>}
+      {!!action && <View style={{ marginTop: 18, minWidth: 180, alignSelf: "center", alignItems: "center" }}><Button title={action} onPress={onAction} size="md" full={false} /></View>}
     </Reveal>
   );
 }
