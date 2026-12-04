@@ -21,7 +21,7 @@ mongoose.connection.on("reconnected", () =>
   logger.info("MongoDB reconnected")
 );
 
-if (process.env.NODE_ENV === "development") {
+if (process.env.MONGOOSE_DEBUG === "true") {
   mongoose.set("debug", (coll, method) =>
     logger.info(`Mongoose → ${coll}.${method}`)
   );

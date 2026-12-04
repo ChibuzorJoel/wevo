@@ -26,3 +26,39 @@
 [2026-04-22 22:03:17] INFO: Mongoose → reports.createIndex
 [2026-04-22 22:03:17] INFO: Mongoose → games.createIndex
 [2026-12-01 10:07:49] WARN: MongoDB disconnected
+[2026-12-02 09:39:29] INFO: MongoDB connected → 127.0.0.1 / coins_app
+[2026-12-02 09:39:29] INFO: [Socket] Socket.io initialised
+[2026-12-02 09:39:29] INFO: 🚀 COINS APP Server running on port 5000
+[2026-12-02 09:39:29] INFO: 🌍 Environment: development
+[2026-12-02 09:39:29] INFO: Mongoose → follows.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → users.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → posts.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → games.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → messages.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → reports.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → notifications.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → badges.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → users.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → follows.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → transactions.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → servers.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → reports.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → users.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → reports.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → transactions.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → transactions.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → transactions.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → games.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → messages.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → games.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → games.createIndex
+[2026-12-02 09:39:29] INFO: Mongoose → users.createIndex
+[2026-12-04 04:56:03] INFO: MongoDB connected → 127.0.0.1 / coins_app
+[2026-12-04 04:59:22] INFO: MongoDB connected → 127.0.0.1 / coins_app
+[2026-12-04 04:59:22] INFO: [Socket] Socket.io initialised
+[2026-12-04 04:59:22] INFO: 🚀 WEVO server running on port 5000
+[2026-12-04 04:59:22] INFO: 🌍 Environment: development
+[2026-12-04 05:11:35] INFO: MongoDB connected → 127.0.0.1 / coins_app
+[2026-12-04 05:11:35] INFO: [Socket] Socket.io initialised
+[2026-12-04 05:11:35] INFO: 🚀 WEVO server running on port 5000
+[2026-12-04 05:11:35] INFO: 🌍 Environment: development

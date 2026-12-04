@@ -6,6 +6,7 @@ const serverEventSchema = new mongoose.Schema(
     title:       { type: String, required: true, trim: true },
     description: { type: String, default: null },
     scheduledAt: { type: Date, required: true },
+    entryFee:    { type: Number, default: 0, min: 0 },
   },
   {
     timestamps: true,
@@ -24,7 +25,10 @@ const serverSchema = new mongoose.Schema(
     createdBy:   { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     maxPlayers:  { type: Number, default: 100, min: 2, max: 1000 },
     logoUrl:     { type: String, default: null },
+    passwordHash:{ type: String, default: null, select: false },   // private servers
+    inviteCode:  { type: String, default: null, index: true },     // private 1-click invite
     members:     [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    banned:      [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     events:      [serverEventSchema],
   },
   {
@@ -34,6 +38,8 @@ const serverSchema = new mongoose.Schema(
       transform(doc, ret) {
         ret.id = ret._id;
         ret.memberCount = ret.members ? ret.members.length : 0;
+        delete ret.passwordHash;
+        delete ret.banned;
         delete ret._id;
         delete ret.__v;
         return ret;

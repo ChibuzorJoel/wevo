@@ -10,6 +10,9 @@ const NOTIFICATION_TYPES = [
   "SERVER_EVENT",
   "GAME_RESULT",
   "MODERATION",
+  "FOLLOW",
+  "SHARE",
+  "SYSTEM",
 ];
 
 const notificationSchema = new mongoose.Schema(

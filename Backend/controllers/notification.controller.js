@@ -1,85 +1,61 @@
 // src/controllers/notification.controller.js
 const { Notification } = require("../models");
 const AppError = require("../utils/AppError");
+const { ok, paging, pagination } = require("../utils/respond");
 
-// ── GET /api/notifications/fetch ─────────────────────────────────────────────
+const GROUPS = {
+  match: ["MATCH_INVITE", "PLAYER_READY"],
+  coin: ["COIN_RECEIVED"],
+  social: ["LIKE", "COMMENT", "FOLLOW", "SHARE"],
+  event: ["SERVER_EVENT"],
+  result: ["GAME_RESULT", "MODERATION"],
+};
+
 exports.fetch = async (req, res, next) => {
   try {
-    const page      = Math.max(1, Number(req.query.page  || 1));
-    const limit     = Math.min(100, Number(req.query.limit || 30));
-    const skip      = (page - 1) * limit;
-    const unreadOnly = req.query.unreadOnly === "true";
-
+    const { page, limit, skip } = paging(req.query, { defLimit: 30 });
     const filter = {
       user: req.user._id,
-      ...(unreadOnly && { isRead: false }),
+      ...(req.query.unreadOnly === "true" && { isRead: false }),
+      ...(GROUPS[req.query.group] && { type: { $in: GROUPS[req.query.group] } }),
+      ...(req.query.type && { type: req.query.type }),
     };
-
     const [notifications, total, unreadCount] = await Promise.all([
-      Notification.find(filter)
-        .sort({ createdAt: -1 })
-        .skip(skip)
-        .limit(limit),
+      Notification.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
       Notification.countDocuments(filter),
       Notification.countDocuments({ user: req.user._id, isRead: false }),
     ]);
-
-    res.status(200).json({
-      status: "success",
-      data: {
-        notifications,
-        unreadCount,
-        pagination: { page, limit, total, pages: Math.ceil(total / limit) },
-      },
-    });
-  } catch (err) {
-    next(err);
-  }
+    ok(res, { notifications, unreadCount, pagination: pagination(page, limit, total) });
+  } catch (err) { next(err); }
 };
 
-// ── PATCH /api/notifications/:id/read ────────────────────────────────────────
+exports.unreadCount = async (req, res, next) => {
+  try { ok(res, { unreadCount: await Notification.countDocuments({ user: req.user._id, isRead: false }) }); } catch (e) { next(e); }
+};
+
 exports.markRead = async (req, res, next) => {
   try {
-    const notification = await Notification.findOneAndUpdate(
-      { _id: req.params.id, user: req.user._id },
-      { isRead: true },
-      { new: true }
-    );
-    if (!notification) throw new AppError("Notification not found.", 404);
-
-    res.status(200).json({ status: "success", data: { notification } });
-  } catch (err) {
-    next(err);
-  }
+    const n = await Notification.findOneAndUpdate({ _id: req.params.id, user: req.user._id }, { isRead: true }, { returnDocument: "after" });
+    if (!n) throw new AppError("Notification not found.", 404);
+    ok(res, { notification: n });
+  } catch (err) { next(err); }
 };
 
-// ── PATCH /api/notifications/read-all ────────────────────────────────────────
 exports.markAllRead = async (req, res, next) => {
   try {
-    const { modifiedCount } = await Notification.updateMany(
-      { user: req.user._id, isRead: false },
-      { isRead: true }
-    );
-    res.status(200).json({
-      status: "success",
-      data: { message: `${modifiedCount} notifications marked as read.` },
-    });
-  } catch (err) {
-    next(err);
-  }
+    const { modifiedCount } = await Notification.updateMany({ user: req.user._id, isRead: false }, { isRead: true });
+    ok(res, { message: `${modifiedCount} notifications marked as read.`, modifiedCount });
+  } catch (err) { next(err); }
 };
 
-// ── DELETE /api/notifications/:id ─────────────────────────────────────────────
 exports.deleteNotification = async (req, res, next) => {
   try {
-    const notification = await Notification.findOneAndDelete({
-      _id: req.params.id,
-      user: req.user._id,
-    });
-    if (!notification) throw new AppError("Notification not found.", 404);
+    const n = await Notification.findOneAndDelete({ _id: req.params.id, user: req.user._id });
+    if (!n) throw new AppError("Notification not found.", 404);
+    ok(res, { message: "Notification deleted." });
+  } catch (err) { next(err); }
+};
 
-    res.status(200).json({ status: "success", data: { message: "Notification deleted." } });
-  } catch (err) {
-    next(err);
-  }
+exports.clearAll = async (req, res, next) => {
+  try { await Notification.deleteMany({ user: req.user._id, isRead: true }); ok(res, { message: "Read notifications cleared." }); } catch (e) { next(e); }
 };

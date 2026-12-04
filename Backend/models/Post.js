@@ -20,6 +20,7 @@ const postSchema = new mongoose.Schema(
     game:     { type: mongoose.Schema.Types.ObjectId, ref: "Game", default: null },
     // Likes stored as array of user IDs – bounded to manageable size for a gaming app
     likes:    [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    shares:   { type: Number, default: 0 },
     comments: [commentSchema],
   },
   {
